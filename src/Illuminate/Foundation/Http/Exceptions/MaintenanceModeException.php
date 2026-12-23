@@ -47,12 +47,12 @@ class MaintenanceModeException extends ServiceUnavailableHttpException
     {
         parent::__construct($retryAfter, $message, $previous, $code);
 
-        $this->wentDownAt = Date::createFromTimestamp($time);
+        $this->wentDownAt = Date::createFromTimestamp($time, date_default_timezone_get());
 
         if ($retryAfter) {
             $this->retryAfter = $retryAfter;
 
-            $this->willBeAvailableAt = Date::instance(Carbon::createFromTimestamp($time)->addRealSeconds($this->retryAfter));
+            $this->willBeAvailableAt = Date::instance(Carbon::createFromTimestamp($time, date_default_timezone_get())->addRealSeconds($this->retryAfter));
         }
     }
 }

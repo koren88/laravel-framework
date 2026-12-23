@@ -500,7 +500,7 @@ EOF;
             "Cookie [{$cookieName}] not present on response."
         );
 
-        $expiresAt = Carbon::createFromTimestamp($cookie->getExpiresTime());
+        $expiresAt = Carbon::createFromTimestamp($cookie->getExpiresTime(), date_default_timezone_get());
 
         PHPUnit::assertTrue(
             0 !== $cookie->getExpiresTime() && $expiresAt->lessThan(Carbon::now()),
@@ -523,7 +523,7 @@ EOF;
             "Cookie [{$cookieName}] not present on response."
         );
 
-        $expiresAt = Carbon::createFromTimestamp($cookie->getExpiresTime());
+        $expiresAt = Carbon::createFromTimestamp($cookie->getExpiresTime(), date_default_timezone_get());
 
         PHPUnit::assertTrue(
             0 === $cookie->getExpiresTime() || $expiresAt->greaterThan(Carbon::now()),
